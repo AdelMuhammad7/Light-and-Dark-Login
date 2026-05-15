@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Light Dark Login</title>
+
+  <style>
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family: Arial, Helvetica, sans-serif;
+    }
+
+    body{
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      overflow:hidden;
+      transition:0.5s;
+    }
+
+    /* الخلفية */
+    .container{
+      position:relative;
+      width:100%;
+      height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      background-size:cover;
+      background-position:center;
+      transition:1s;
+    }
+
+    /* الصورة الافتراضية */
+    .container.dark{
+      background-image:url("./image/dark.png");
+    }
+
+    .container.light{
+      background-image:url("./image/bright.jpg");
+    }
+
+    /* اللمبة */
+    .lamp{
+      position:absolute;
+      top:0;
+      width:180px;
+      z-index:2;
+      cursor:pointer;
+      transition:0.5s;
+    }
+
+    /* فورم اللوجين */
+    .login-box{
+      width:350px;
+      padding:40px 30px;
+      border-radius:20px;
+      background:rgba(255,255,255,0.08);
+      backdrop-filter:blur(10px);
+      border:1px solid rgba(255,255,255,0.2);
+      box-shadow:0 10px 30px rgba(0,0,0,0.3);
+      color:#fff;
+      position:relative;
+      z-index:3;
+    }
+
+    .login-box h2{
+      text-align:center;
+      margin-bottom:30px;
+      font-size:32px;
+    }
+
+    .input-box{
+      margin-bottom:20px;
+    }
+
+    .input-box input{
+      width:100%;
+      padding:14px;
+      border:none;
+      outline:none;
+      border-radius:30px;
+      background:rgba(255,255,255,0.15);
+      color:#fff;
+      font-size:15px;
+    }
+
+    .input-box input::placeholder{
+      color:#ddd;
+    }
+
+    .options{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      font-size:13px;
+      margin-bottom:20px;
+    }
+
+    .options a{
+      color:#fff;
+      text-decoration:none;
+    }
+
+    .login-btn{
+      width:100%;
+      padding:14px;
+      border:none;
+      border-radius:30px;
+      background:#fff;
+      color:#111;
+      font-size:16px;
+      font-weight:bold;
+      cursor:pointer;
+      transition:0.3s;
+    }
+
+    .login-btn:hover{
+      transform:scale(1.03);
+    }
+
+    .register{
+      text-align:center;
+      margin-top:20px;
+      font-size:14px;
+    }
+
+    .register a{
+      color:#fff;
+      font-weight:bold;
+      text-decoration:none;
+    }
+
+    /* الوضع الفاتح */
+    .light .login-box{
+      background:rgba(255,255,255,0.4);
+      color:#111;
+    }
+
+    .light .input-box input{
+      background:rgba(255,255,255,0.7);
+      color:#111;
+    }
+
+    .light .input-box input::placeholder{
+      color:#444;
+    }
+
+    .light .options a,
+    .light .register a{
+      color:#111;
+    }
+
+    .light .login-btn{
+      background:#111;
+      color:#fff;
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="container dark" id="container">
+
+    <!-- اللمبة -->
+    <img 
+      src="https://cdn-icons-png.flaticon.com/512/427/427735.png" 
+      class="lamp"
+      id="lamp"
+    />
+
+    <!-- الفورم -->
+    <div class="login-box">
+      <h2>Login</h2>
+
+      <div class="input-box">
+        <input type="text" placeholder="Username">
+      </div>
+
+      <div class="input-box">
+        <input type="password" placeholder="Password">
+      </div>
+
+      <div class="options">
+        <label>
+          <input type="checkbox">
+          Remember me
+        </label>
+
+        <a href="#">Forgot password?</a>
+      </div>
+
+      <button class="login-btn">Login</button>
+
+      <div class="register">
+        Don't have an account?
+        <a href="#">Register</a>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    const container = document.getElementById("container");
+    const lamp = document.getElementById("lamp");
+
+    let darkMode = true;
+
+    lamp.addEventListener("click", () => {
+
+      darkMode = !darkMode;
+
+      if(darkMode){
+        container.classList.remove("light");
+        container.classList.add("dark");
+      }else{
+        container.classList.remove("dark");
+        container.classList.add("light");
+      }
+
+    });
+  </script>
+
+</body>
+</html>
